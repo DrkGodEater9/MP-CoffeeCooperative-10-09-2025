@@ -33,10 +33,8 @@ public class Launcher {
             System.out.println("1. Create new barista");
             System.out.println("2. Subscribe barista to cooperative");
             System.out.println("3. Register new coffee batch");
-            System.out.println("4. Notify baristas about new batch");
-            System.out.println("5. Remove barista subscription");
-            System.out.println("6. Show registered baristas");
-            System.out.println("7. Show current batch info");
+            System.out.println("4. Remove barista subscription");
+            System.out.println("5. Show registered baristas");
             System.out.println("0. Exit");
             System.out.print("Select an option: ");
             
@@ -64,7 +62,7 @@ public class Launcher {
                     if (!exists) {
                         Barista newBarista = new Barista(name, identification, cooperative);
                         registeredBaristas.add(newBarista);
-                        System.out.println("Barista " + name + " created and subscribed successfully!");
+                        System.out.println("Barista " + name + " created successfully!");
                     }
                     break;
                     
@@ -85,7 +83,7 @@ public class Launcher {
                         
                         if (baristaIndex >= 0 && baristaIndex < registeredBaristas.size()) {
                             Barista selectedBarista = registeredBaristas.get(baristaIndex);
-                            cooperative.registerObserver(selectedBarista);
+                            selectedBarista.subscribe();
                             System.out.println("Barista " + selectedBarista.getName() + " subscribed to cooperative.");
                         } else {
                             System.out.println("Invalid barista selection.");
@@ -94,7 +92,7 @@ public class Launcher {
                     break;
                     
                 case 3:
-                    // Register new coffee batch
+                    // Register new coffee batch (with automatic notification)
                     System.out.print("Enter coffee variety: ");
                     String variety = scanner.nextLine();
                     System.out.print("Enter tasting notes: ");
@@ -111,20 +109,10 @@ public class Launcher {
                     scanner.nextLine();
                     
                     cooperative.setNewBatch(variety, tastingNotes, origin, altitude, producerName, quantity);
-                    System.out.println("New coffee batch registered and all baristas notified!");
+                    System.out.println("New coffee batch registered and all subscribed baristas notified automatically!");
                     break;
                     
                 case 4:
-                    // Notify baristas about batch
-                    if (cooperative.getCurrentBatch() == null) {
-                        System.out.println("No coffee batch available. Register a batch first.");
-                    } else {
-                        cooperative.notifyObservers();
-                        System.out.println("All baristas have been notified about the current batch!");
-                    }
-                    break;
-                    
-                case 5:
                     // Remove barista subscription
                     if (registeredBaristas.isEmpty()) {
                         System.out.println("No baristas registered.");
@@ -148,7 +136,7 @@ public class Launcher {
                     }
                     break;
                     
-                case 6:
+                case 5:
                     // Show registered baristas
                     if (registeredBaristas.isEmpty()) {
                         System.out.println("No baristas registered.");
@@ -159,17 +147,6 @@ public class Launcher {
                         }
                         System.out.println("Total baristas: " + registeredBaristas.size());
                         System.out.println("Active subscribers: " + cooperative.getObserverCount());
-                    }
-                    break;
-                    
-                case 7:
-                    // Show current batch info
-                    CoffeeBatch currentBatch = cooperative.getCurrentBatch();
-                    if (currentBatch == null) {
-                        System.out.println("No coffee batch currently available.");
-                    } else {
-                        System.out.println("\n --CURRENT COFFEE BATCH--");
-                        System.out.println(currentBatch.toString());
                     }
                     break;
                     

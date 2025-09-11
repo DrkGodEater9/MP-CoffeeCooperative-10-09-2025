@@ -4,7 +4,7 @@ import Model.CoffeeBatch;
 import Subject.Subject;
 
 /**
- * The Barista class represents a coffee barista who subscribes to the 
+ * The Barista class represents a coffee barista who can subscribe to the 
  * Coffee Cooperative to receive notifications about new specialty coffee 
  * batches. Each barista has a name and identification for personalized 
  * notifications.
@@ -16,18 +16,18 @@ public class Barista implements Observer {
     private Subject coffeeCooperative;
     
     /**
-     * Constructs a new Barista with the specified details and automatically
-     * subscribes them to the coffee cooperative.
+     * Constructs a new Barista with the specified details.
+     * Note: The barista is NOT automatically subscribed to the cooperative.
      * 
      * @param name The barista's name
      * @param identification The barista's identification number
-     * @param coffeeCooperative The coffee cooperative to subscribe to
+     * @param coffeeCooperative The coffee cooperative reference for future subscription
      */
     public Barista(String name, String identification, Subject coffeeCooperative) {
         this.name = name;
         this.identification = identification;
         this.coffeeCooperative = coffeeCooperative;
-        coffeeCooperative.registerObserver(this);
+        // Removed automatic subscription
     }
     
     /**
@@ -50,6 +50,15 @@ public class Barista implements Observer {
     public void unsubscribe() {
         coffeeCooperative.removeObserver(this);
         System.out.println("Barista " + name + " has unsubscribed from the Coffee Cooperative.");
+    }
+    
+    /**
+     * Subscribes the barista to the coffee cooperative.
+     * After calling this method, the barista will receive notifications
+     * about new coffee batches.
+     */
+    public void subscribe() {
+        coffeeCooperative.registerObserver(this);
     }
     
     // Getter methods
